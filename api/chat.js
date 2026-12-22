@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     const { messages } = req.body;
     const recentMessages = Array.isArray(messages) ? messages.slice(-12) : [];
 
-    const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+    const response = await fetch("[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.MISTRAL_API_KEY}`,
