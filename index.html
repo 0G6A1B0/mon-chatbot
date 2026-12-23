@@ -61,9 +61,9 @@
       const data = await res.json();
       chat.lastChild.textContent = data.reply ?? data.error ?? "Erreur";
       if (data.reply) messages.push({ role: "assistant", content: data.reply });
-    } catch {
-      chat.lastChild.textContent = "Connexion impossible.";
-    }
+    } catch (err) {
+  chat.lastChild.textContent = "Connexion impossible : vérifie ton réseau ou réessaie dans un instant.";
+}
   });
 </script>
 </body>
