@@ -1,4 +1,3 @@
-// Personnalise ici la personnalité de ton chatbot
 const SYSTEM_PROMPT =
   "Tu es un assistant sympathique qui répond en français, de façon claire et concise.";
 
@@ -24,7 +23,7 @@ export default async function handler(req, res) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: openai/gpt-oss-120b,
+        model: "openai/gpt-oss-120b",
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...recentMessages],
         max_tokens: 800,
       }),
