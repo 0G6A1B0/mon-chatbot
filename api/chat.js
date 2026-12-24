@@ -10,8 +10,33 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Méthode non autorisée" });
 
   try {
-    const { messages } = req.body;
-    const recentMessages = Array.isArray(messages) ? messages.slice(-12) : [];
+    const { messages } = req.body || {};
+
+if (!Array.isArray(messages) || messages.length === 0) {
+  return res.status(400).json({ error: "Messages invalides" });
+}
+
+const recentMessages = messages.slice(-12);
+
+const invalidMessage = recentMessages.some(message =>
+  !message ||
+  !["user", "assistant"].includes(message.role) ||
+  typeof message.content !== "string" ||
+  !message.content.trim() ||
+  message.content.length > 4000
+);
+
+if (invalidMessage) {
+  return res.status(400).json({ error: "Format de message invalide" });
+}
+
+const totalLength = recentMessages.reduce(
+  (total, message) => total + message.content.length, 0
+);
+
+if (totalLength > 12000) {
+  return res.status(400).json({ error: "Conversation trop longue" });
+}
 
     if (!process.env.GROQ_API_KEY) {
       return res.status(500).json({ error: "Clé GROQ_API_KEY manquante dans Vercel" });
